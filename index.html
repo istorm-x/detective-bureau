@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مكتب التحريات</title>
+    <style>
+        body { background-color: #0a0a0a; color: white; text-align: center; font-family: sans-serif; }
+        .section { display: none; padding: 20px; }
+        .active { display: block; }
+        button { background: #d4af37; padding: 10px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>مكتب التحريات</h1>
+    <button onclick="show('wanted')">سجل المطلوبين</button>
+    <button onclick="show('report')">رفع تقرير</button>
+
+    <div id="wanted" class="section active">
+        <h2>سجل المطلوبين</h2>
+        <input id="n" placeholder="الاسم">
+        <button onclick="add()">إضافة</button>
+        <ul id="list"></ul>
+    </div>
+
+    <script>
+        function show(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+        function add() {
+            let name = document.getElementById('n').value;
+            let li = document.createElement('li');
+            li.innerHTML = name + ' <button onclick="this.parentElement.remove()">مسح</button>';
+            document.getElementById('list').appendChild(li);
+        }
+    </script>
+</body>
+</html>
